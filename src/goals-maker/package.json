@@ -1,0 +1,27 @@
+{
+  "name": "goals-maker",
+  "version": "1.0.0",
+  "description": "TUI application for generating goals.json files using LLM providers",
+  "type": "module",
+  "main": "goals_maker.js",
+  "bin": {
+    "goals-maker": "./goals_maker.js"
+  },
+  "scripts": {
+    "start": "bun run goals_maker.js",
+    "dev": "bun --watch goals_maker.js"
+  },
+  "keywords": [
+    "tui",
+    "llm",
+    "goals",
+    "workflow",
+    "cli",
+    "bun"
+  ],
+  "author": "AI Generated",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

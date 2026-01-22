@@ -1,0 +1,11 @@
+{
+  "name": "yaygent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "bun run output-eval"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

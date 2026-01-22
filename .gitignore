@@ -1,0 +1,72 @@
+# dependencies (bun install)
+node_modules
+
+# output
+out
+dist
+*.tgz
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+_.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# IntelliJ based IDEs
+.idea
+
+# Finder (MacOS) folder config
+.DS_Store
+
+# SQLite
+*content.db*
+
+# Backup
+*backup/
+*legacy/
+*.backup
+
+# ngrok 
+*ngrok.yml
+
+# default directory for goal-keeper
+src/goal-keeper/goals-inbox
+src/goal-keeper/goals-inbox/*
+
+# default directory for LLM Logs
+src/goal-keeper/llm-logs
+src/goal-keeper/llm-logs/*
+src/goals-cli/llm-logs
+
+# TTS models (large, downloaded separately)
+src/goal-keeper/assets/other_models/tts
+
+# evaluation output
+src/goals-cli/evaluation-output
+src/goals-cli/scratch-pad
+
+# package lock
+package-lock.json
+Cargo.lock
+bun.lock
+
+# Claude
+*.claude
+
+# WIP tool definitions
+src/tool_plan_definitions/*

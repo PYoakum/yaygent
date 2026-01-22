@@ -1,0 +1,11 @@
+{
+  "name": "yaygent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "install-all": "bun src/scripts/install-all.js"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
