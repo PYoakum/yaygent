@@ -62,6 +62,7 @@ function initializeServices() {
   // Initialize tool router (pass llmClient for make_goals tool, sessionManager for read_file)
   const toolRouter = createToolRouter({
     notepadDir: config.toolRouter.notepadDir,
+    sandboxDir: config.toolRouter.sandboxDir,
     llmClient: llmClient,
     sessionManager: sessionManager
   });

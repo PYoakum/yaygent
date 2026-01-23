@@ -51,7 +51,8 @@ export default {
 
   // Tool Router settings
   toolRouter: {
-    notepadDir: process.env.NOTEPAD_DIR || './notes'
+    notepadDir: process.env.NOTEPAD_DIR || './notes',
+    sandboxDir: process.env.SANDBOX_DIR || '../goals-maker/completed-work'
   },
 
   // MCP Server settings
