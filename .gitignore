@@ -48,10 +48,8 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 src/goal-keeper/goals-inbox
 src/goal-keeper/goals-inbox/*
 
-# default directory for LLM Logs
-src/goal-keeper/llm-logs
-src/goal-keeper/llm-logs/*
-src/goals-cli/llm-logs
+# LLM Logs (all directories)
+**/llm-logs/
 
 # TTS models (large, downloaded separately)
 src/goal-keeper/assets/other_models/tts
