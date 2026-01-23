@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "install-all": "bun src/scripts/install-all.js"
+    "yaygent": "bun src/yaygent.js",
+    "start": "bun src/yaygent.js",
+    "install-all": "bun src/scripts/install-all.js",
+    "install-ffmpeg": "bun src/scripts/install-ffmpeg.js",
+    "download-tts": "bun src/scripts/download-tts.js"
   },
   "engines": {
     "bun": ">=1.0.0"

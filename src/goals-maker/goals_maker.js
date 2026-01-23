@@ -59,18 +59,24 @@ const GOALS_SCHEMA = {
 const LLMProvider = {
   ANTHROPIC: "anthropic",
   OPENAI: "openai",
+  NGROK: "ngrok",
+  CLOUDFLARE: "cloudflare",
   CUSTOM: "custom",
 };
 
 const DEFAULT_ENDPOINTS = {
   [LLMProvider.ANTHROPIC]: "https://api.anthropic.com/v1/messages",
   [LLMProvider.OPENAI]: "https://api.openai.com/v1/chat/completions",
+  [LLMProvider.NGROK]: "",
+  [LLMProvider.CLOUDFLARE]: "",
   [LLMProvider.CUSTOM]: "",
 };
 
 const DEFAULT_MODELS = {
   [LLMProvider.ANTHROPIC]: "claude-sonnet-4-20250514",
   [LLMProvider.OPENAI]: "gpt-4o",
+  [LLMProvider.NGROK]: "",
+  [LLMProvider.CLOUDFLARE]: "",
   [LLMProvider.CUSTOM]: "",
 };
 
@@ -2687,6 +2693,8 @@ async function main() {
   const provider = await promptSelect("Select your LLM provider:", [
     { label: "Anthropic (Claude)", value: LLMProvider.ANTHROPIC },
     { label: "OpenAI (ChatGPT)", value: LLMProvider.OPENAI },
+    { label: "ngrok.ai", value: LLMProvider.NGROK },
+    { label: "Cloudflare AI", value: LLMProvider.CLOUDFLARE },
     { label: "Custom Provider", value: LLMProvider.CUSTOM },
   ]);
 
