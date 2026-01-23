@@ -1,8 +1,8 @@
 ![](./src/assets/hero.png)
 
-# yaygent
+# 🎉 yaygent 🎉
 
-A goal-driven AI workflow system for orchestrating LLM-powered tasks with context management, session handling, and output evaluation.
+A goal-driven agentic workflow tool that can be customized, 
 
 ## Architecture
 
@@ -20,7 +20,9 @@ A goal-driven AI workflow system for orchestrating LLM-powered tasks with contex
 ## Requirements
 
 - [Bun](https://bun.sh/) v1.0.0+
-- An LLM API key (Anthropic, OpenAI, or compatible endpoint)
+- An LLM API key (Anthropic, OpenAI, ngrok.ai, Cloudflare AI, or compatible endpoint)
+- ffmpeg (optional, for audio processing)
+- Coqui TTS (optional, for text-to-speech)
 
 ## Installation
 
@@ -28,21 +30,35 @@ A goal-driven AI workflow system for orchestrating LLM-powered tasks with contex
 # Install Bun if not already installed
 curl -fsSL https://bun.sh/install | bash
 
-# Install all packages
+# Clone the repository
+git clone https://github.com/your-repo/yaygent.git
+cd yaygent
+
+# Install all packages (includes ffmpeg check and TTS models)
 bun run install-all
+
+# Or skip optional dependencies
+bun run install-all --skip-ffmpeg --skip-tts
+```
+
+### Individual Install Scripts
+
+```bash
+bun run install-ffmpeg   # Install ffmpeg only
+bun run download-tts     # Download TTS models only
 ```
 
 ## Quick Start
 
 ```bash
-# 1. Generate goals using the TUI
-cd src/goals-maker
-bun run start
+# Launch the interactive menu
+bun run yaygent
 
-# 2. Or run the CLI directly with existing goals
-cd src/goals-cli
-export GOALS_API_KEY=your-api-key
-bun goals-cli.js --goals ./goals.json --context ./context/
+# Or use direct commands:
+bun run yaygent maker    # Launch Goals Maker TUI
+bun run yaygent cli      # Launch Goals CLI TUI
+bun run yaygent server   # Start Goal Keeper server
+bun run yaygent run      # Run workflow with goals file
 ```
 
 ---
@@ -54,8 +70,9 @@ Terminal-based application for generating `goals.json` files using LLM providers
 ### Usage
 
 ```bash
-cd src/goals-maker
-bun run start
+bun run yaygent maker
+# Or directly:
+cd src/goals-maker && bun run start
 ```
 
 ### Flow
@@ -84,6 +101,8 @@ bun run start
 |----------|-----------------|---------------|
 | Anthropic | `https://api.anthropic.com/v1/messages` | `claude-sonnet-4-20250514` |
 | OpenAI | `https://api.openai.com/v1/chat/completions` | `gpt-4o` |
+| ngrok.ai | User-defined | User-defined |
+| Cloudflare AI | User-defined | User-defined |
 | Custom | User-defined | User-defined |
 
 ---
@@ -95,8 +114,9 @@ Command-line tool for goal-driven AI workflows with context management.
 ### Usage
 
 ```bash
-cd src/goals-cli
-bun goals-cli.js --goals <path> --context <path> [options]
+bun run yaygent cli
+# Or directly:
+cd src/goals-cli && bun goals-cli.js --goals <path> --context <path> [options]
 ```
 
 ### Arguments
@@ -122,7 +142,7 @@ bun goals-cli.js --goals <path> --context <path> [options]
 ### TUI Mode
 
 ```bash
-bun goals-cli.js tui
+bun run yaygent cli
 ```
 
 | Tab | Key | Description |
@@ -141,9 +161,10 @@ Session management server with REST API and MCP interfaces.
 ### Start Server
 
 ```bash
-cd src/goal-keeper
-bun start        # Production
-bun dev          # Development with file watching
+bun run yaygent server
+# Or directly:
+cd src/goal-keeper && bun start    # Production
+cd src/goal-keeper && bun dev      # Development with file watching
 ```
 
 Server runs on `http://localhost:3000`.
@@ -247,13 +268,16 @@ yaygent/
 ├── package.json
 ├── README.md
 └── src/
-    ├── goals-maker/       # Goal generation TUI
-    ├── goals-cli/         # CLI and TUI for workflow execution
-    ├── goal-keeper/       # Session server
-    ├── action-plan/       # Output evaluation service
-    ├── output-eval/       # Evaluation utilities
+    ├── yaygent.js           # Main launcher
+    ├── goals-maker/         # Goal generation TUI
+    ├── goals-cli/           # CLI and TUI for workflow execution
+    ├── goal-keeper/         # Session server
+    ├── action-plan/         # Output evaluation service
+    ├── output-eval/         # Evaluation utilities
     └── scripts/
-        └── install-all.js # Unified installer
+        ├── install-all.js   # Unified installer
+        ├── install-ffmpeg.js # ffmpeg installer
+        └── download-tts.js  # TTS model downloader
 ```
 
 ## License
