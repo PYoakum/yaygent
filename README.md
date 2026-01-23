@@ -182,10 +182,16 @@ export LLM_MODEL=claude-sonnet-4-20250514
 
 ### Available Tools
 
-- **Notepad**: notepad_create, notepad_write, notepad_read, notepad_list, notepad_delete
-- **Code**: code_editor, file_create, javascript_execute
-- **Database**: sqlite_create, database_execute, sql_runner
-- **Network**: http_request, tcp_connect, browser_request
+| Category | Tools |
+|----------|-------|
+| **Notepad** | `notepad_create`, `notepad_write`, `notepad_read`, `notepad_list`, `notepad_delete` |
+| **Code & Files** | `code_editor`, `file_create`, `read_file`, `javascript_execute`, `bash_command`, `python_runner`, `golang_exec`, `framework_exec`, `project_scaffold`, `token_replace` |
+| **Database** | `sqlite_create`, `database_execute`, `sql_runner` |
+| **Network** | `http_request`, `tcp_connect`, `browser_request`, `net_tools`, `context_research_browser` |
+| **Documents** | `docx_md`, `md_docx`, `pdf_export`, `tablemaker` |
+| **Email** | `compose_email`, `read_email` |
+| **Audio/TTS** | `tts`, `stt`, `voice_clone`, `edit_audio`, `audio_cleanup`, `create_drum`, `midi_mp3` |
+| **AI/Research** | `make_goals`, `analyze_research`, `review_research`, `persona_compose` |
 
 ---
 
