@@ -59,6 +59,7 @@ src/goal-keeper/assets/other_models/tts
 # evaluation output
 src/goals-cli/evaluation-output
 src/goals-cli/scratch-pad
+src/goals-cli/output
 
 # package lock
 package-lock.json
