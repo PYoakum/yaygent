@@ -12,9 +12,8 @@ import { join, dirname } from "path";
 const ROOT_DIR = dirname(import.meta.path);
 
 const colors = {
-  reset: "\x1b[0m",
-  bold: "\x1b[1m",
-  dim: "\x1b[2m",
+  bold: (t) => `\x1b[1m${t}\x1b[0m`,
+  dim: (t) => `\x1b[2m${t}\x1b[0m`,
   red: (t) => `\x1b[31m${t}\x1b[0m`,
   green: (t) => `\x1b[32m${t}\x1b[0m`,
   yellow: (t) => `\x1b[33m${t}\x1b[0m`,
