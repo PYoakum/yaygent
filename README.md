@@ -2,7 +2,7 @@
 
 # 🎉 yaygent 🎉
 
-A general-purpose, goal-driven agentic workflow tool, written in JavaScript for the Bun Runtime.
+A general-purpose, goal-driven agentic workflow tool, written in JavaScript for the Bun Runtime with 𝟶 dependencies
 
 
 ## Components
@@ -267,6 +267,19 @@ node output-eval.js --bundle ./output/bundle-xxx
   "globalContext": { "key": "value" }
 }
 ```
+
+## LLM Resources
+
+Guide for LLMs to extend and customize yaygent
+
+```
+
+src/LLM_GOALS_INSTRUCTIONS.yml  # guide to scaffolding compatible goals.
+src/MCP_TOOL_REQUIREMENTS.md    # guide to extend MCP functionality.
+src/TOOL_CREATION_GUIDE.md      # guide to extend the tool registry.
+
+```
+
 
 ---
 

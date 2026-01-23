@@ -54,10 +54,11 @@ src/goal-keeper/goals-inbox/*
 # TTS models (large, downloaded separately)
 src/goal-keeper/assets/other_models/tts
 
-# evaluation output
-src/goals-cli/evaluation-output
-src/goals-cli/scratch-pad
-src/goals-cli/output
+# Output and sandbox directories (all)
+**/output/
+**/sandbox/
+**/evaluation-output/
+**/scratch-pad/
 
 # package lock
 package-lock.json

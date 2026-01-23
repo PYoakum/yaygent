@@ -1,5 +1,7 @@
 {
   "name": "yaygent",
+  "author": "Peter Yoakum",
+  "description": "A general-purpose, goal-driven agentic workflow tool, written in JavaScript for the Bun Runtime.",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
