@@ -2,27 +2,26 @@
 
 # 🎉 yaygent 🎉
 
-A goal-driven agentic workflow tool that can be customized, 
+A general-purpose, goal-driven agentic workflow tool, written in JavaScript for the Bun Runtime.
 
-## Architecture
-
-![](./src/assets/architecture.png)
 
 ## Components
 
+![](./src/assets/architecture.png)
+
 | Component | Description |
 |-----------|-------------|
-| **Goals Maker** | TUI for generating goals.json files using LLM providers |
-| **Goals CLI** | Command-line tool for executing goal-driven workflows |
-| **Goal Keeper** | Session server with REST API and MCP interfaces |
-| **Output Evaluation** | Post-completion analysis and scoring service |
+| **goals-maker** | TUI for generating goals.json files using LLM providers |
+| **goals-cli** | Command-line tool for executing goal-driven workflows |
+| **goal-keeper** | Session server with REST API and MCP interfaces |
+| **output-eval** | Post-completion analysis and scoring service |
 
 ## Requirements
 
 - [Bun](https://bun.sh/) v1.0.0+
 - An LLM API key (Anthropic, OpenAI, ngrok.ai, Cloudflare AI, or compatible endpoint)
-- ffmpeg (optional, for audio processing)
-- Coqui TTS (optional, for text-to-speech)
+- ffmpeg (optional, for audio processing, installs with `bun run install-all`)
+- Coqui TTS (optional, for text-to-speech, installs with `bun run install-all`)
 
 ## Installation
 
@@ -155,6 +154,10 @@ bun run yaygent cli
 ---
 
 ## Goal Keeper (Session Server)
+
+![](./src/assets/workstream.png)
+
+*The Goal Keeper service manages the session and agentic workstream*
 
 Session management server with REST API and MCP interfaces.
 
