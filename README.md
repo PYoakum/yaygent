@@ -2,7 +2,7 @@
 
 # 🎉 yaygent 🎉
 
-A general-purpose, goal-driven agentic workflow tool, written in JavaScript for the Bun Runtime with 𝟶 dependencies
+A general-purpose, goal-driven agentic workflow tool, written in JavaScript for the Bun Runtime.
 
 
 ## Components
@@ -191,6 +191,7 @@ export LLM_MODEL=claude-sonnet-4-20250514
 | **Documents** | `docx_md`, `md_docx`, `pdf_export`, `tablemaker` |
 | **Email** | `compose_email`, `read_email` |
 | **Audio/TTS** | `tts`, `stt`, `voice_clone`, `edit_audio`, `audio_cleanup`, `create_drum`, `midi_mp3` |
+| **3D/Graphics** | `create_image`, `create_obj`, `create_mesh` |
 | **AI/Research** | `make_goals`, `analyze_research`, `review_research`, `persona_compose` |
 
 ---

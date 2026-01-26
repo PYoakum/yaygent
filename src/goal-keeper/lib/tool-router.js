@@ -40,6 +40,9 @@ import { TtsTool } from './tts-tool.js';
 import { VoiceCloneTool } from './voice-clone-tool.js';
 import { AnalyzeResearchTool } from './analyze-research-tool.js';
 import { ReviewResearchTool } from './review-research-tool.js';
+import { CreateImageTool } from './create-image-tool.js';
+import { CreateObjTool } from './create-obj-tool.js';
+import { CreateMeshTool } from './create-mesh-tool.js';
 
 /**
  * Tool Router Class
@@ -875,6 +878,24 @@ export function createToolRouter(options = {}) {
   });
   fileCreate.registerTools(router);
 
+  // Initialize and register create image tool
+  const createImage = new CreateImageTool(sandboxManager, {
+    maxImageSize: options.maxImageSize || 50 * 1024 * 1024
+  });
+  createImage.registerTools(router);
+
+  // Initialize and register create OBJ tool
+  const createObj = new CreateObjTool(sandboxManager, {
+    maxFileSize: options.maxObjFileSize || 100 * 1024 * 1024
+  });
+  createObj.registerTools(router);
+
+  // Initialize and register create mesh tool
+  const createMesh = new CreateMeshTool(sandboxManager, {
+    maxFileSize: options.maxMeshFileSize || 200 * 1024 * 1024
+  });
+  createMesh.registerTools(router);
+
   // Initialize and register JavaScript execute tool
   const jsExecute = new JavaScriptExecuteTool(sandboxManager, {
     nodeEnabled: options.nodeEnabled !== false,
@@ -1127,4 +1148,4 @@ export function createToolRouter(options = {}) {
   return router;
 }
 
-export default { ToolRouter, NotepadTool, CodeEditorTool, FileCreateTool, JavaScriptExecuteTool, SQLiteTool, HttpRequestTool, TcpConnectTool, BrowserRequestTool, MakeGoalsTool, BashCommandTool, PythonRunnerTool, NetToolsTool, ProjectScaffoldTool, FrameworkExecTool, DocxMdTool, TokenReplaceTool, MdDocxTool, PdfExportTool, ComposeEmailTool, GolangExecTool, ContextResearchBrowserTool, TablemakerTool, PersonaComposeTool, ReadFileTool, ReadEmailTool, SttTool, EditAudioTool, CreateDrumTool, MidiMp3Tool, TtsTool, VoiceCloneTool, AnalyzeResearchTool, ReviewResearchTool, SandboxManager, createToolRouter };
+export default { ToolRouter, NotepadTool, CodeEditorTool, FileCreateTool, JavaScriptExecuteTool, SQLiteTool, HttpRequestTool, TcpConnectTool, BrowserRequestTool, MakeGoalsTool, BashCommandTool, PythonRunnerTool, NetToolsTool, ProjectScaffoldTool, FrameworkExecTool, DocxMdTool, TokenReplaceTool, MdDocxTool, PdfExportTool, ComposeEmailTool, GolangExecTool, ContextResearchBrowserTool, TablemakerTool, PersonaComposeTool, ReadFileTool, ReadEmailTool, SttTool, EditAudioTool, CreateDrumTool, MidiMp3Tool, TtsTool, VoiceCloneTool, AnalyzeResearchTool, ReviewResearchTool, CreateImageTool, CreateObjTool, CreateMeshTool, SandboxManager, createToolRouter };
